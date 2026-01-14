@@ -1,0 +1,6 @@
+<svg width="600" height="600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="600" fill="#059669"/>
+  <circle cx="300" cy="250" r="80" fill="#D1FAE5"/>
+  <rect x="220" y="350" width="160" height="200" rx="80" fill="#D1FAE5"/>
+  <text x="300" y="520" font-family="Arial" font-size="24" fill="#1E293B" text-anchor="middle">Research Expert 4</text>
+</svg>
