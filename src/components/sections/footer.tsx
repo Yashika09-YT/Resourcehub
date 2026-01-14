@@ -64,7 +64,7 @@ const Footer = () => {
           <div className="flex gap-4 mb-8 md:mb-0">
             <a
               href="#"
-              className="bg-[#2D5D67] text-white px-6 py-3 rounded-[4px] font-medium text-[16px] hover:bg-opacity-90 transition-colors"
+              className="bg-[#2563eb] text-white px-6 py-3 rounded-[4px] font-medium text-[16px] hover:bg-[#1d4ed8] transition-colors"
             >
               Request a Service
             </a>

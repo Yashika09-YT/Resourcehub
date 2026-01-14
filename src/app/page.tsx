@@ -3,8 +3,8 @@
 import { Hero } from "@/components/sections/hero";
 import { TrustedBy } from "@/components/sections/trusted-by";
 import { ExpertsShowcase } from "@/components/sections/experts-showcase";
-import { TrustBadges } from "@/components/sections/trust-badges";
-import { ProblemStatement } from "@/components/sections/problem-statement";
+import { ExpertsSolveProblems } from "@/components/sections/experts-solve-problems";
+import { SuccessStories } from "@/components/sections/success-stories";
 import { HowItWorks } from "@/components/sections/how-it-works";
 import { CategoriesGrid } from "@/components/sections/categories-grid";
 import { Testimonials } from "@/components/sections/testimonials";
@@ -18,8 +18,8 @@ export default function Home() {
       <main>
         <TrustedBy />
         <ExpertsShowcase />
-        <TrustBadges />
-        <ProblemStatement />
+        <ExpertsSolveProblems />
+        <SuccessStories />
         <HowItWorks />
         <CategoriesGrid />
         <Testimonials />

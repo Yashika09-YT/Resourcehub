@@ -1,94 +1,122 @@
-import React from 'react';
-import Image from 'next/image';
-import { ArrowLeft, ArrowRight, MoveRight } from 'lucide-react';
+"use client";
 
-interface SuccessStory {
-  id: number;
-  image: string;
-  title: string;
-  budget: string;
-  timeline: string;
-}
+import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
-const successStories: SuccessStory[] = [
-  {
-    id: 1,
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/25a4bf0b-fc1c-45a8-b4e4-d7993215e13b-kolabtree-com/assets/images/NewHP_Large_Desktop_Success_Story1-20.jpg",
-    title: "Design a statistical study",
-    budget: "USD 800",
-    timeline: "1 Month",
-  },
-  {
-    id: 2,
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/25a4bf0b-fc1c-45a8-b4e4-d7993215e13b-kolabtree-com/assets/images/NewHP_Large_Desktop_Success_Story2-21.jpg",
-    title: "Help with medical device innovation",
-    budget: "USD 2750",
-    timeline: "20 Days",
-  },
-  {
-    id: 3,
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/25a4bf0b-fc1c-45a8-b4e4-d7993215e13b-kolabtree-com/assets/images/NewHP_Large_Desktop_Success_Story1-20.jpg", // Fallback to relevant first image
-    title: "Statistical review of pre-clinical study",
-    budget: "USD 500",
-    timeline: "1 Week",
-  }
+const successStories = [
+  { id: 1, title: "AI-Powered Drug Discovery Platform Development", price: "$15,000", duration: "3 Months", image: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=400&h=300&fit=crop" },
+  { id: 2, title: "Clinical Trial Protocol Design for Phase II Study", price: "$8,500", duration: "6 Weeks", image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=400&h=300&fit=crop" },
+  { id: 3, title: "Regulatory Submission for Medical Device FDA Approval", price: "$12,000", duration: "2 Months", image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&h=300&fit=crop" },
+  { id: 4, title: "Bioprocess Optimization for Monoclonal Antibody Production", price: "$18,500", duration: "4 Months", image: "https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=400&h=300&fit=crop" },
+  { id: 5, title: "Machine Learning Model for Patient Risk Prediction", price: "$10,000", duration: "1 Month", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop" },
+  { id: 6, title: "Cosmetic Product Formulation and Stability Testing", price: "$7,500", duration: "5 Weeks", image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&h=300&fit=crop" },
+  { id: 7, title: "Educational Curriculum Development for Online Learning", price: "$6,000", duration: "1 Month", image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=400&h=300&fit=crop" },
+  { id: 8, title: "Statistical Analysis for Clinical Research Publication", price: "$4,500", duration: "3 Weeks", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop" },
+  { id: 9, title: "Protein Purification Process Development", price: "$9,000", duration: "6 Weeks", image: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=400&h=300&fit=crop" },
+  { id: 10, title: "Regulatory Writing for IND Submission", price: "$11,000", duration: "2 Months", image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&h=300&fit=crop" },
+  { id: 11, title: "Data Science Consulting for Healthcare Analytics", price: "$13,500", duration: "10 Weeks", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop" },
+  { id: 12, title: "Quality Management System Implementation ISO 13485", price: "$16,000", duration: "3 Months", image: "https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=400&h=300&fit=crop" },
+  { id: 13, title: "Scientific Manuscript Editing and Journal Submission", price: "$2,500", duration: "2 Weeks", image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=400&h=300&fit=crop" },
+  { id: 14, title: "Bioinformatics Analysis for Genomic Data", price: "$8,000", duration: "1 Month", image: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=400&h=300&fit=crop" },
+  { id: 15, title: "Product Development Strategy for Biotech Startup", price: "$14,000", duration: "8 Weeks", image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=400&h=300&fit=crop" },
+  { id: 16, title: "Clinical Evaluation Report for CE Marking", price: "$9,500", duration: "6 Weeks", image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&h=300&fit=crop" },
+  { id: 17, title: "Natural Language Processing for Medical Records", price: "$12,500", duration: "10 Weeks", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop" },
+  { id: 18, title: "Formulation Development for Sustained Release Tablet", price: "$10,500", duration: "2 Months", image: "https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=400&h=300&fit=crop" },
 ];
 
-const SuccessStories = () => {
-  return (
-    <section className="bg-white py-[80px]">
-      <div className="container mx-auto max-w-[1170px] px-4">
-        <header className="mb-[40px]">
-          <h2 className="text-[36px] font-semibold text-[#1d353f] leading-[1.2] mb-[15px] font-sans">
-            Learn from our success stories.
-          </h2>
-          <p className="text-[16px] text-[#555555] max-w-[480px] leading-[1.6]">
-            Kolabtree experts have helped businesses and researchers worldwide take their projects to success.
-          </p>
-        </header>
+export function SuccessStories() {
+  const [currentPage, setCurrentPage] = useState(0);
+  const cardsPerPage = 3;
+  const totalPages = Math.ceil(successStories.length / cardsPerPage);
+  
+  const displayedStories = successStories.slice(
+    currentPage * cardsPerPage,
+    (currentPage + 1) * cardsPerPage
+  );
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[30px] mb-[40px]">
-          {successStories.map((story) => (
-            <div key={story.id} className="flex flex-col">
-              <div className="relative aspect-[4/3] mb-[20px] overflow-hidden rounded-[4px]">
+  const handlePrevious = () => {
+    setCurrentPage((prev) => Math.max(0, prev - 1));
+  };
+
+  const handleNext = () => {
+    setCurrentPage((prev) => Math.min(totalPages - 1, prev + 1));
+  };
+
+  return (
+    <section className="w-full bg-gray-50 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Heading */}
+        <div className="text-center mb-12">
+          <h2 className="text-4xl font-bold text-gray-900 mb-3">Learn from our success stories</h2>
+          <p className="text-lg text-gray-600">
+            Discover how our experts have helped clients achieve their goals across various industries
+          </p>
+        </div>
+
+        {/* Success Story Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          {displayedStories.map((story) => (
+            <Link
+              key={story.id}
+              href={`/success-stories/${story.id}`}
+              className="bg-white rounded-lg shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 overflow-hidden group"
+            >
+              <div className="aspect-video relative bg-gray-200">
                 <Image
                   src={story.image}
                   alt={story.title}
                   fill
-                  style={{ objectFit: 'cover' }}
-                  className="transition-transform duration-300 hover:scale-105"
+                  className="object-cover"
+                  unoptimized
                 />
               </div>
-              <h3 className="text-[22px] font-semibold text-[#1d353f] mb-[12px] leading-[1.3] line-clamp-2 min-h-[58px]">
-                {story.title}
-              </h3>
-              <div className="flex items-center text-[14px] text-[#555555]">
-                <span className="font-medium mr-[20px] uppercase tracking-wider">{story.budget}</span>
-                <span className="text-[#888]">{story.timeline}</span>
+              <div className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-4 group-hover:text-indigo-600 transition-colors line-clamp-2">
+                  {story.title}
+                </h3>
+                <div className="flex items-center justify-between text-sm">
+                  <div>
+                    <span className="text-gray-500">Price: </span>
+                    <span className="font-semibold text-gray-900">{story.price}</span>
+                  </div>
+                  <div>
+                    <span className="text-gray-500">Duration: </span>
+                    <span className="font-semibold text-gray-900">{story.duration}</span>
+                  </div>
+                </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#e6e6e6] pt-[30px]">
-          <a 
-            href="/success-stories" 
-            className="flex items-center text-[#2d5d67] font-medium text-[16px] hover:underline underline-offset-4 group"
+        {/* Pagination Controls */}
+        <div className="flex items-center justify-between">
+          <Link
+            href="/success-stories"
+            className="text-sm text-gray-700 hover:text-indigo-600 hover:underline transition-colors"
           >
-            View all success stories 
-            <MoveRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
-          </a>
-
-          <div className="flex items-center space-x-[20px]">
-            <span className="text-[20px] text-[#1d353f] font-semibold">
-              2 / 6
+            View all success stories →
+          </Link>
+          <div className="flex items-center gap-4">
+            <span className="text-sm text-gray-600">
+              {currentPage + 1} / {totalPages}
             </span>
-            <div className="flex space-x-2">
-              <button className="w-[36px] h-[36px] rounded-full bg-[#2d5d67] flex items-center justify-center text-white hover:bg-[#234951] transition-colors shadow-sm">
-                <ArrowLeft className="w-5 h-5" />
+            <div className="flex gap-3">
+              <button
+                onClick={handlePrevious}
+                disabled={currentPage === 0}
+                className="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <ChevronLeft className="w-5 h-5" />
               </button>
-              <button className="w-[36px] h-[36px] rounded-full bg-[#2d5d67] flex items-center justify-center text-white hover:bg-[#234951] transition-colors shadow-sm">
-                <ArrowRight className="w-5 h-5" />
+              <button
+                onClick={handleNext}
+                disabled={currentPage === totalPages - 1}
+                className="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <ChevronRight className="w-5 h-5" />
               </button>
             </div>
           </div>
@@ -96,6 +124,4 @@ const SuccessStories = () => {
       </div>
     </section>
   );
-};
-
-export default SuccessStories;
+}

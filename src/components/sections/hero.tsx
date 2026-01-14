@@ -134,11 +134,11 @@ export function Hero() {
       </header>
 
       {/* Hero Section */}
-      <section className="bg-white py-16 lg:py-24">
+      <section className="bg-white py-8 lg:py-12">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
-            <div className="space-y-6">
+            <div className="space-y-5">
               <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
                 Get a Verified Researcher{" "}
                 <span className="block mt-1">
@@ -154,7 +154,7 @@ export function Hero() {
                 Our AI matches your project with the perfect expert in minutes, not weeks.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row gap-3 pt-1">
                 <Button size="lg" className="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 text-base rounded-lg shadow-lg hover:shadow-xl transition-all" asChild>
                   <Link href="/auth/register?type=client">
                     Request a Service

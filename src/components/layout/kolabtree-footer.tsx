@@ -12,7 +12,7 @@ export function Footer() {
           <div className="flex gap-6">
             <Link
               href="/request-service"
-              className="bg-teal-700 hover:bg-teal-800 px-10 py-4 font-semibold"
+              className="bg-blue-600 hover:bg-blue-700 px-10 py-4 font-semibold"
             >
               Request a Service
             </Link>
