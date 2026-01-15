@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import VisualEditsMessenger from "../visual-edits/VisualEditsMessenger";
 import ErrorReporter from "@/components/ErrorReporter";
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
 import Script from "next/script";
 
 export const metadata: Metadata = {
@@ -24,17 +26,11 @@ export default function RootLayout({
           data-orchids-project-id="25a4bf0b-fc1c-45a8-b4e4-d7993215e13b"
         />
         <ErrorReporter />
-        <Script
-          src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/scripts//route-messenger.js"
-          strategy="afterInteractive"
-          data-target-origin="*"
-          data-message-type="ROUTE_CHANGE"
-          data-include-search-params="true"
-          data-only-in-iframe="true"
-          data-debug="true"
-          data-custom-data='{"appName": "ResearchHub", "version": "1.0.0", "greeting": "hi"}'
-        />
-        {children}
+        <Header />
+        <main className="flex-1">
+          {children}
+        </main>
+        <Footer />
         <VisualEditsMessenger />
       </body>
     </html>

@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { mockProjects, categories } from "@/lib/mock-data";
-import { Header } from "@/components/layout/header";
+
 import { Footer } from "@/components/layout/footer";
 import { 
   Search, 
@@ -39,7 +39,7 @@ export default function ProjectsPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header />
+    
       
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}

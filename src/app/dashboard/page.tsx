@@ -4,8 +4,6 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/hooks/useAuth";
-import Header from "@/components/sections/header";
-import Footer from "@/components/sections/Footer";
 import { getAnonymizedName } from "@/lib/utils";
 import { Plus, Briefcase, FileText, CheckCircle, Clock } from "lucide-react";
 
@@ -65,7 +63,6 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#f8fafc]">
-      <Header />
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
           <div>
@@ -200,7 +197,6 @@ export default function DashboardPage() {
           </div>
         </div>
       </main>
-      <Footer />
     </div>
   );
 }

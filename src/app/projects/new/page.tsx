@@ -4,8 +4,6 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/hooks/useAuth";
-import Header from "@/components/sections/header";
-import Footer from "@/components/sections/Footer";
 
 export default function NewProjectPage() {
   const { user, loading: authLoading } = useAuth();
@@ -73,7 +71,6 @@ export default function NewProjectPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#f8fafc]">
-      <Header />
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="max-w-3xl mx-auto">
           <h1 className="text-3xl font-bold text-[#1e3a8a] mb-2">Post a New Project</h1>
@@ -185,7 +182,6 @@ export default function NewProjectPage() {
           </form>
         </div>
       </main>
-      <Footer />
     </div>
   );
 }

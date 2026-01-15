@@ -39,7 +39,7 @@ export function HowItWorks() {
   ];
 
   return (
-    <section className="py-12 bg-white">
+    <section className="py-12 bg-gradient-to-b from-indigo-100 via-purple-100 to-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="text-center mb-10">
@@ -52,18 +52,18 @@ export function HowItWorks() {
             <div key={step.number} className="flex items-center">
               <div className="text-center flex-shrink-0">
                 <div className="flex justify-center mb-3">
-                  <div className="w-14 h-14 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xl font-bold">
+                  <div className="w-14 h-14 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xl font-bold shadow-lg">
                     {step.number}
                   </div>
                 </div>
                 <h3 className="text-lg font-bold text-gray-900 mb-2">{step.title}</h3>
-                <p className="text-sm text-gray-600 max-w-xs">{step.description}</p>
+                <p className="text-sm text-gray-700 max-w-xs">{step.description}</p>
               </div>
               
               {/* Arrow between steps (hidden on mobile) */}
               {index < steps.length - 1 && (
                 <div className="hidden lg:flex items-center mx-6">
-                  <ArrowRight className="w-5 h-5 text-gray-400" />
+                  <ArrowRight className="w-5 h-5 text-indigo-500" />
                 </div>
               )}
             </div>
@@ -85,7 +85,7 @@ export function HowItWorks() {
           {infoCards.map((card, index) => (
             <div
               key={index}
-              className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow"
+              className="bg-white border border-gray-200 rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow"
             >
               <div className="flex justify-center mb-4">
                 <div className="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center">

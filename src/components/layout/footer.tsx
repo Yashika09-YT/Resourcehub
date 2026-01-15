@@ -26,17 +26,17 @@ export function Footer() {
             </div>
 
             <div className="text-left lg:text-right">
-              <h3 className="text-xl font-semibold mb-4">Got Queries?</h3>
+              <h3 className="text-xl font-bold mb-4 text-white">Got Queries?</h3>
               <Link 
                 href="/faq" 
-                className="block text-gray-300 hover:text-white hover:underline mb-3 transition-colors"
+                className="block text-white font-semibold hover:underline mb-3 transition-colors"
               >
                 Frequently Asked Questions
               </Link>
-              <p className="text-gray-400 mb-2">Contact Us</p>
+              <p className="text-white font-semibold mb-2">Contact Us</p>
               <a
                 href="mailto:contact@kolabtree.com"
-                className="text-gray-300 hover:text-white hover:underline transition-colors"
+                className="text-white font-semibold hover:underline transition-colors"
               >
                 contact@kolabtree.com
               </a>
@@ -52,7 +52,7 @@ export function Footer() {
             
             {/* Experts by Service */}
             <div>
-              <h4 className="text-lg font-semibold mb-6 text-white">Experts by Service</h4>
+              <h4 className="text-lg font-bold mb-6 text-white">Experts by Service</h4>
               <ul className="space-y-3">
                 {[
                   "For Small Businesses",
@@ -65,7 +65,7 @@ export function Footer() {
                   "Clinical Evaluation Report Writing"
                 ].map((item, index) => (
                   <li key={index}>
-                    <Link href="#" className="text-gray-400 hover:text-white hover:underline transition-colors text-sm">
+                    <Link href="#" className="text-white font-semibold hover:underline transition-colors text-sm">
                       {item}
                     </Link>
                   </li>
@@ -75,7 +75,7 @@ export function Footer() {
 
             {/* Services */}
             <div>
-              <h4 className="text-lg font-semibold mb-6 text-white">Services</h4>
+              <h4 className="text-lg font-bold mb-6 text-white">Services</h4>
               <ul className="space-y-3">
                 {[
                   "EU MDR Consulting",
@@ -88,7 +88,7 @@ export function Footer() {
                   "Medical Research"
                 ].map((item, index) => (
                   <li key={index}>
-                    <Link href="#" className="text-gray-400 hover:text-white hover:underline transition-colors text-sm">
+                    <Link href="#" className="text-white font-semibold hover:underline transition-colors text-sm">
                       {item}
                     </Link>
                   </li>
@@ -98,7 +98,7 @@ export function Footer() {
 
             {/* Experts by Subject */}
             <div>
-              <h4 className="text-lg font-semibold mb-6 text-white">Experts by Subject</h4>
+              <h4 className="text-lg font-bold mb-6 text-white">Experts by Subject</h4>
               <ul className="space-y-3">
                 {[
                   "Medical Devices",
@@ -111,7 +111,7 @@ export function Footer() {
                   "Technical & Scientific Writing"
                 ].map((item, index) => (
                   <li key={index}>
-                    <Link href="#" className="text-gray-400 hover:text-white hover:underline transition-colors text-sm">
+                    <Link href="#" className="text-white font-semibold hover:underline transition-colors text-sm">
                       {item}
                     </Link>
                   </li>
@@ -121,7 +121,7 @@ export function Footer() {
 
             {/* Key Domains */}
             <div>
-              <h4 className="text-lg font-semibold mb-6 text-white">Key Domains</h4>
+              <h4 className="text-lg font-bold mb-6 text-white">Key Domains</h4>
               <ul className="space-y-3">
                 {[
                   "Biomedical Engineering",
@@ -134,7 +134,7 @@ export function Footer() {
                   "Systematic Literature Review"
                 ].map((item, index) => (
                   <li key={index}>
-                    <Link href="#" className="text-gray-400 hover:text-white hover:underline transition-colors text-sm">
+                    <Link href="#" className="text-white font-semibold hover:underline transition-colors text-sm">
                       {item}
                     </Link>
                   </li>
@@ -159,8 +159,8 @@ export function Footer() {
                 { text: "Testimonials", href: "#testimonials" },
                 { text: "Sitemap", href: "/sitemap" }
               ].map((link, index) => (
-                <span key={index} className="text-gray-400">
-                  <Link href={link.href} className="hover:text-white hover:underline transition-colors">
+                <span key={index} className="text-white">
+                  <Link href={link.href} className="font-semibold hover:underline transition-colors">
                     {link.text}
                   </Link>
                   {index < 6 && <span className="mx-2">|</span>}
@@ -174,8 +174,8 @@ export function Footer() {
                 { text: "Privacy Policy", href: "/privacy" },
                 { text: "Cookie Policy", href: "/cookies" }
               ].map((link, index) => (
-                <span key={index} className="text-gray-400">
-                  <Link href={link.href} className="hover:text-white hover:underline transition-colors">
+                <span key={index} className="text-white">
+                  <Link href={link.href} className="font-semibold hover:underline transition-colors">
                     {link.text}
                   </Link>
                   {index < 3 && <span className="mx-2">|</span>}
@@ -191,33 +191,33 @@ export function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
             
-            <div className="text-gray-400 text-sm text-center md:text-left">
+            <div className="text-white font-semibold text-sm text-center md:text-left">
               <p>Cactus Communications Limited</p>
               <p>15-19 Bloomsbury Way</p>
               <p>London WC1A 2TH, United Kingdom</p>
             </div>
 
             <div className="text-center">
-              <h4 className="font-semibold mb-4 text-white">Follow Us</h4>
+              <h4 className="font-bold mb-4 text-white">Follow Us</h4>
               <div className="flex justify-center gap-4">
-                <Link href="#" className="text-gray-400 hover:text-white transition-colors">
+                <Link href="#" className="text-white hover:opacity-80 transition-opacity">
                   <FileText className="w-5 h-5" />
                 </Link>
-                <Link href="#" className="text-gray-400 hover:text-white transition-colors">
+                <Link href="#" className="text-white hover:opacity-80 transition-opacity">
                   <Twitter className="w-5 h-5" />
                 </Link>
-                <Link href="#" className="text-gray-400 hover:text-white transition-colors">
+                <Link href="#" className="text-white hover:opacity-80 transition-opacity">
                   <Facebook className="w-5 h-5" />
                 </Link>
-                <Link href="#" className="text-gray-400 hover:text-white transition-colors">
+                <Link href="#" className="text-white hover:opacity-80 transition-opacity">
                   <Linkedin className="w-5 h-5" />
                 </Link>
               </div>
             </div>
 
             <div className="text-center md:text-right">
-              <h4 className="font-semibold mb-4 text-white">Our Payment Partners</h4>
-              <div className="flex justify-center md:justify-end gap-3 text-gray-400 text-sm">
+              <h4 className="font-bold mb-4 text-white">Our Payment Partners</h4>
+              <div className="flex justify-center md:justify-end gap-3 text-white font-semibold text-sm">
                 <span>Visa</span>
                 <span>Mastercard</span>
                 <span>PayPal</span>

@@ -4,8 +4,6 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/hooks/useAuth";
-import Header from "@/components/sections/header";
-import Footer from "@/components/sections/Footer";
 import { CheckCircle, ShieldCheck, Award, FileText } from "lucide-react";
 
 export default function ProfilePage() {
@@ -43,7 +41,6 @@ export default function ProfilePage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#f8fafc]">
-      <Header />
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto space-y-8">
           <div className="bg-white p-8 rounded-lg shadow-sm border border-[#e2e8f0] flex flex-col md:flex-row gap-8 items-center md:items-start">
@@ -142,7 +139,6 @@ export default function ProfilePage() {
           </div>
         </div>
       </main>
-      <Footer />
     </div>
   );
 }

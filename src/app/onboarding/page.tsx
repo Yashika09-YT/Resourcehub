@@ -4,8 +4,6 @@ import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/hooks/useAuth";
-import Header from "@/components/sections/header";
-import Footer from "@/components/sections/Footer";
 
 export default function OnboardingPage() {
   const { user, loading: authLoading } = useAuth();
@@ -61,7 +59,6 @@ export default function OnboardingPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#f8fafc]">
-      <Header />
       <main className="flex-1 container mx-auto px-4 py-12 flex items-center justify-center">
         <div className="bg-white p-8 rounded-lg shadow-sm border border-[#e2e8f0] w-full max-w-md">
           <h1 className="text-2xl font-bold text-[#1e3a8a] mb-2 text-center">Complete Your Profile</h1>
@@ -124,7 +121,6 @@ export default function OnboardingPage() {
           </form>
         </div>
       </main>
-      <Footer />
     </div>
   );
 }

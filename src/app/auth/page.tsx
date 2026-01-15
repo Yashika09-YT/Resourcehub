@@ -3,8 +3,6 @@
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
-import Header from "@/components/sections/header";
-import Footer from "@/components/sections/Footer";
 import { Star, Shield, Zap, BookOpen } from "lucide-react";
 
 function AuthContent() {
@@ -22,7 +20,6 @@ function AuthContent() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#fdfdfd]">
-      <Header />
       
       <main className="flex-1 flex items-center justify-center py-12 px-4">
         <div className="max-w-[1000px] w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -126,8 +123,6 @@ function AuthContent() {
           </div>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }
